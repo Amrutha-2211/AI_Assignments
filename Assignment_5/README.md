@@ -125,9 +125,3 @@ Variable Elimination was used to perform inference and calculate the probability
 
 ### Conclusion
 The experiment demonstrated how Bayesian Networks represent probabilistic relationships between variables and how inference can be used to predict outcomes under different conditions.
-
----
-
-## Overall Conclusion
-
-This assignment provided practical experience with different Artificial Intelligence concepts, including search algorithms, knowledge-based systems, Knowledge Graphs, ontology development, and probabilistic reasoning. The implementations demonstrated how these techniques can be applied to decision-making, personalized recommendations, knowledge representation, and prediction.
