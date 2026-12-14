@@ -1,1 +1,197 @@
+# An Ontology-Driven Hybrid AI Framework for Crime Pattern Detection and Intelligent Investigation Planning
 
+## Project Overview
+
+Crime investigations involve analysing information from multiple sources, including incident reports, witness statements, physical evidence, digital evidence, and descriptions of people, objects, and locations.
+
+This project implements a prototype of an **Ontology-Driven Hybrid AI Framework** that combines Natural Language Processing (NLP), ontology-based knowledge representation, Knowledge Graphs, semantic reasoning, and Artificial Intelligence (AI) planning.
+
+The framework aims to identify possible similarities between theft and burglary incidents and generate structured investigation plans based on available information.
+
+The system is designed as an explainable decision-support tool that assists investigation planning while maintaining human oversight.
+
+## Objectives
+
+- Extract relevant information from crime investigation reports using NLP techniques.
+- Develop an ontology representing crime investigation concepts and relationships.
+- Construct a Knowledge Graph connecting incidents, locations, property, evidence, and source documents.
+- Apply semantic reasoning rules to identify possible relationships between incidents.
+- Generate investigation plans using initial states, goal states, action preconditions, and effects.
+- Provide explanations and maintain human verification of generated results.
+
+## System Architecture
+
+The implementation follows seven stages:
+
+1. **Data Intake:** Collect and organize crime investigation reports.
+2. **NLP-Based Extraction:** Extract candidate dates, locations, crime types, property categories, and evidence references.
+3. **Ontology Mapping:** Map extracted information to predefined ontology classes and properties.
+4. **Knowledge Graph Construction:** Represent incidents and their relationships using graph nodes and edges.
+5. **Semantic Reasoning:** Identify possible similarities between incidents using predefined rules.
+6. **AI Planning:** Generate an ordered sequence of proposed investigative actions using a goal-directed planning algorithm.
+7. **Human Review:** Present hypotheses, supporting information, and proposed plans for human verification.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data processing and organization |
+| Regular Expressions | Candidate information extraction |
+| RDFlib | RDF ontology representation |
+| NetworkX | Knowledge Graph construction |
+| Matplotlib | Graph visualization |
+| Breadth-First Search (BFS) | Goal-directed plan generation |
+| Google Colab | Implementation environment |
+
+## Project Structure
+
+```text
+Ontology-Driven-Crime-Investigation/
+│
+├── Ontology_Driven_Crime_Investigation_Implementation.ipynb
+│
+└── README.md
+```
+
+## Dataset
+
+The current prototype uses three hypothetical crime investigation reports:
+
+- **I-01:** Residential burglary involving missing electronic equipment.
+- **I-02:** Residential burglary involving missing electronic equipment.
+- **I-03:** Theft from a vehicle involving a missing wallet.
+
+Each report contains an incident ID, report narrative, and source document reference.
+
+The sample data demonstrates the proposed workflow and is not a real-world crime dataset.
+
+## Installation and Execution
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/your-repository-name.git
+```
+
+### 2. Open the Project
+
+Open the downloaded project folder and locate the Jupyter Notebook.
+
+### 3. Run Using Google Colab
+
+Alternatively, upload the `.ipynb` notebook directly to Google Colab.
+
+https://colab.research.google.com/
+
+### 4. Install Dependencies
+
+Run the installation cell in the notebook:
+
+```python
+!pip install rdflib networkx pandas matplotlib
+```
+
+### 5. Execute the Notebook
+
+Run all cells sequentially, starting from the first cell.
+
+The notebook performs data intake, candidate fact extraction, ontology creation, Knowledge Graph construction, semantic reasoning, investigation planning, and human review.
+
+## Expected Outputs
+
+The implementation produces the following outputs:
+
+- Structured crime report information.
+- Extracted candidate facts, including dates, locations, crime types, property categories, and evidence references.
+- RDF-based ontology representation.
+- Knowledge Graph containing incident and entity relationships.
+- Knowledge Graph visualization.
+- Candidate incident similarity hypotheses with supporting explanations.
+- An ordered investigation plan generated using BFS.
+- Human review checklist and software sanity-check results.
+
+## AI Planning
+
+The planning component follows a STRIPS-style representation.
+
+A planning problem is defined using:
+
+**P = (S, A, I, G)**
+
+Where:
+
+- S: Set of possible states.
+- A: Set of available actions.
+- I: Initial state.
+- G: Goal condition.
+
+The planner uses action preconditions and effects to identify a valid sequence of proposed investigative actions.
+
+The goal is to prepare a source-linked investigation summary while recording unresolved questions.
+
+## Testing and Evaluation
+
+The prototype includes basic software sanity checks for:
+
+- Knowledge Graph node and edge creation.
+- Incident-to-source document relationships.
+- Successful plan generation.
+- Achievement of the specified goal state.
+
+Further evaluation, following the research methodology, should include:
+
+- Precision, Recall, and F1-score for information extraction.
+- Ontology coverage and logical consistency.
+- Knowledge Graph structure and relationship correctness.
+- Semantic reasoning correctness.
+- Planning validity and goal achievement rate.
+- Explainability and expert-based review.
+
+No experimental performance claims are made because the current implementation uses hypothetical data.
+
+## Limitations
+
+- The current implementation uses synthetic crime reports.
+- NLP extraction relies on regular expressions and keyword matching.
+- The ontology is a lightweight RDF representation.
+- Semantic reasoning uses predefined illustrative rules.
+- The planning model is simplified and does not represent every real-world legal or institutional constraint.
+- Generated hypotheses require human verification.
+
+A similarity between incidents does not establish that they are connected or that they involve the same offender.
+
+## Future Enhancements
+
+- Integrate a larger, authorized, anonymized crime investigation dataset.
+- Implement advanced NLP models for entity and relationship extraction.
+- Develop a more comprehensive OWL ontology.
+- Improve entity resolution and Knowledge Graph reasoning.
+- Extend semantic rules for more complex incident relationships.
+- Enhance AI planning with temporal constraints, action costs, and authorization requirements.
+- Perform quantitative evaluation using expert-annotated data.
+
+## Ethical Considerations
+
+This project is intended exclusively as an investigative decision-support prototype.
+
+It does not determine guilt, identify offenders, automatically contact individuals, execute searches, or make enforcement decisions.
+
+All extracted information and generated hypotheses require appropriate verification and human supervision.
+
+## Author
+
+**Kunchepu Harsha Amrutha**  
+AI/DS, Mahindra University
+
+## References
+
+1. T. R. Gruber, "Toward Principles for the Design of Ontologies Used for Knowledge Sharing," 1995.
+2. F. Neuhaus, "On the Definition of Ontology," 2017.
+3. S. Mahabunny, C. Tejaswini, and G. S. Harshita, "An Ontology-Guided Hybrid AI Framework for Crime Pattern Analysis and Explainable Suspect Prioritization."
+4. Š. Grigaliūnas et al., "Ontology-Driven Digital Profiling for Identification and Linking Evidence Across Social Media Platform," IEEE Access, 2023.
+5. F. Rollo, L. Po, and A. Castellucci, "CEM: An Ontology for Crime Events in Newspaper Articles," 2023.
+
+---
+
+**Project Status:** Prototype Implementation
